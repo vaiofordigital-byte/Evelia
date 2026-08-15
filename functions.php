@@ -56,6 +56,7 @@ $evelia_includes = array(
 	'inc/security.php',
 	'inc/seo.php',
 	'inc/customizer.php',
+	'inc/admin-assets.php',
 	'inc/theme-options/class-evelia-theme-options.php',
 	'inc/theme-options/fields.php',
 	'inc/theme-options/render-helpers.php',
@@ -63,6 +64,7 @@ $evelia_includes = array(
 	'inc/woocommerce/product-fields.php',
 	'inc/woocommerce/product-display.php',
 	'inc/woocommerce/shop-display.php',
+	'inc/woocommerce/cart-checkout-display.php',
 	'inc/saudi-business/class-saudi-business-verification.php',
 );
 

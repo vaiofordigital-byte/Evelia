@@ -33,7 +33,6 @@ class Evelia_Theme_Options {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
 		add_action( 'admin_post_evelia_save_theme_options', array( __CLASS__, 'handle_save' ) );
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
 	}
 
 	/**
@@ -58,24 +57,6 @@ class Evelia_Theme_Options {
 			'evelia-theme-options',
 			array( __CLASS__, 'render_page' )
 		);
-	}
-
-	/**
-	 * Only load the (fairly small) admin CSS/JS on our own screen.
-	 *
-	 * @param string $hook Current admin page hook suffix.
-	 */
-	public static function enqueue_admin_assets( $hook ) {
-		if ( false === strpos( (string) $hook, 'evelia-theme-options' ) ) {
-			return;
-		}
-
-		wp_enqueue_media();
-		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_style( 'evelia-admin-theme-options', EVELIA_URI . '/assets/css/admin-theme-options.css', array( 'wp-color-picker' ), EVELIA_VERSION );
-		wp_enqueue_script( 'wp-color-picker' );
-		wp_enqueue_script( 'jquery-ui-sortable' );
-		wp_enqueue_script( 'evelia-admin-theme-options', EVELIA_URI . '/assets/js/admin-theme-options.js', array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable' ), EVELIA_VERSION, true );
 	}
 
 	/**
