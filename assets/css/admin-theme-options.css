@@ -1,0 +1,357 @@
+/**
+ * Evelia Theme Options admin screen styles.
+ */
+.evelia-options-wrap {
+	max-width: 1280px;
+}
+
+.evelia-options-header h1 {
+	font-size: 1.6rem;
+	margin-bottom: 4px;
+}
+
+.evelia-options-header p {
+	color: #646970;
+	max-width: 640px;
+}
+
+.evelia-options-layout {
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	gap: 24px;
+	margin-top: 20px;
+	align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+	.evelia-options-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.evelia-options-tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 8px;
+	position: sticky;
+	top: 40px;
+}
+
+@media (max-width: 900px) {
+	.evelia-options-tabs {
+		position: static;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+}
+
+.evelia-options-tab {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: transparent;
+	border: none;
+	text-align: left;
+	padding: 10px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 13px;
+	color: #1d2327;
+	white-space: nowrap;
+}
+
+.evelia-options-tab:hover {
+	background: #f0f0f1;
+}
+
+.evelia-options-tab.is-active {
+	background: #2f4f3e;
+	color: #fff;
+}
+
+.evelia-options-tab__icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.evelia-options-form {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 24px 28px;
+}
+
+.evelia-options-panel {
+	display: none;
+}
+
+.evelia-options-panel.is-active {
+	display: block;
+}
+
+.evelia-field-group {
+	margin-bottom: 28px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.evelia-field-group:last-child {
+	border-bottom: none;
+}
+
+.evelia-field-group__title {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #646970;
+	margin: 0 0 14px;
+}
+
+.evelia-field-group__body {
+	display: grid;
+	gap: 16px;
+}
+
+.evelia-field-row {
+	display: grid;
+	grid-template-columns: 260px 1fr;
+	gap: 20px;
+	align-items: start;
+	padding: 4px 0;
+}
+
+@media (max-width: 700px) {
+	.evelia-field-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+.evelia-field-row label {
+	font-weight: 500;
+	padding-top: 8px;
+}
+
+.evelia-field-control input[type="text"],
+.evelia-field-control input[type="number"],
+.evelia-field-control input[type="url"],
+.evelia-field-control select,
+.evelia-field-control textarea {
+	width: 100%;
+	max-width: 420px;
+}
+
+.evelia-field-desc {
+	color: #646970;
+	font-size: 12px;
+	margin: 6px 0 0;
+	max-width: 420px;
+}
+
+/* Toggle switch */
+.evelia-switch {
+	position: relative;
+	display: inline-block;
+	width: 42px;
+	height: 24px;
+}
+
+.evelia-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.evelia-switch__track {
+	position: absolute;
+	inset: 0;
+	background: #ccc;
+	border-radius: 999px;
+	transition: background 0.15s ease;
+}
+
+.evelia-switch__track::before {
+	content: "";
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.15s ease;
+}
+
+.evelia-switch input:checked + .evelia-switch__track {
+	background: #2f4f3e;
+}
+
+.evelia-switch input:checked + .evelia-switch__track::before {
+	transform: translateX(18px);
+}
+
+.evelia-switch--sm {
+	width: 34px;
+	height: 20px;
+}
+
+.evelia-switch--sm .evelia-switch__track::before {
+	width: 14px;
+	height: 14px;
+}
+
+.evelia-switch--sm input:checked + .evelia-switch__track::before {
+	transform: translateX(14px);
+}
+
+/* Range field */
+.evelia-range-field {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 420px;
+}
+
+.evelia-range-field input[type="range"] {
+	flex: 1;
+}
+
+.evelia-range-field output {
+	min-width: 48px;
+	text-align: right;
+	font-size: 12px;
+	color: #646970;
+}
+
+/* Image field */
+.evelia-image-field,
+.evelia-gallery-field {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.evelia-image-field__preview {
+	width: 64px;
+	height: 64px;
+	border-radius: 6px;
+	background: #f0f0f1 center/cover no-repeat;
+	border: 1px solid #dcdcde;
+	flex-shrink: 0;
+}
+
+.evelia-gallery-field__items {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.evelia-gallery-field__item {
+	position: relative;
+	width: 56px;
+	height: 56px;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid #dcdcde;
+}
+
+.evelia-gallery-field__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.evelia-gallery-field__remove-item {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	border: none;
+	border-radius: 50%;
+	width: 16px;
+	height: 16px;
+	line-height: 1;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+/* Homepage sections builder */
+.evelia-sections-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	max-width: 720px;
+}
+
+.evelia-section-item {
+	background: #fbfbfc;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	margin-bottom: 10px;
+}
+
+.evelia-section-item__header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 16px;
+}
+
+.evelia-section-item__handle {
+	cursor: grab;
+	color: #a7aaad;
+}
+
+.evelia-section-item__title {
+	flex: 1;
+	text-align: left;
+	background: none;
+	border: none;
+	font-weight: 600;
+	font-size: 13px;
+	cursor: pointer;
+	padding: 0;
+}
+
+.evelia-section-item__chevron {
+	transition: transform 0.15s ease;
+	color: #a7aaad;
+}
+
+.evelia-section-item.is-expanded .evelia-section-item__chevron {
+	transform: rotate(180deg);
+}
+
+.evelia-section-item__body {
+	display: none;
+	padding: 4px 16px 16px 48px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.evelia-section-item.is-expanded .evelia-section-item__body {
+	display: grid;
+	gap: 14px;
+	padding-top: 16px;
+}
+
+.evelia-section-item.ui-sortable-helper {
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.evelia-options-footer {
+	position: sticky;
+	bottom: 0;
+	background: #fff;
+	padding: 16px 0 4px;
+	margin-top: 8px;
+}
+
+.wp-picker-container {
+	display: inline-block;
+}

@@ -1,0 +1,110 @@
+/**
+ * Global layout primitives shared by every template.
+ */
+.evelia-container {
+	width: 100%;
+	max-width: var(--evelia-container-width);
+	margin-inline: auto;
+	padding-inline: var(--evelia-container-padding);
+}
+
+.evelia-container--narrow {
+	max-width: 860px;
+}
+
+.evelia-container--wide {
+	max-width: 1560px;
+}
+
+.evelia-section {
+	padding-block: var(--evelia-section-spacing-top, 72px) var(--evelia-section-spacing-bottom, 72px);
+}
+
+.evelia-section--tight {
+	padding-block: 32px;
+}
+
+@media (max-width: 768px) {
+	.evelia-section {
+		padding-block: var(--evelia-section-spacing-top-mobile, 44px) var(--evelia-section-spacing-bottom-mobile, 44px);
+	}
+}
+
+.evelia-section-heading {
+	text-align: center;
+	max-width: 720px;
+	margin-inline: auto;
+	margin-bottom: 2.5rem;
+}
+
+.evelia-section-heading .evelia-eyebrow {
+	display: inline-block;
+	font-size: 0.8rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--evelia-color-accent);
+	margin-bottom: 0.75rem;
+	font-weight: 600;
+}
+
+.evelia-section-heading p {
+	color: var(--evelia-color-text-light);
+}
+
+.evelia-grid {
+	display: grid;
+	gap: var(--evelia-shop-gap, 28px);
+}
+
+.evelia-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.evelia-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.evelia-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1024px) {
+	.evelia-grid--3,
+	.evelia-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+	.evelia-grid--2,
+	.evelia-grid--3,
+	.evelia-grid--4 { grid-template-columns: repeat(1, 1fr); }
+}
+
+.evelia-content-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 48px;
+	max-width: var(--evelia-container-width);
+	margin-inline: auto;
+	padding: 48px var(--evelia-container-padding);
+}
+
+.evelia-content-layout.has-sidebar {
+	grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+@media (max-width: 900px) {
+	.evelia-content-layout.has-sidebar {
+		grid-template-columns: 1fr;
+	}
+}
+
+.evelia-widget {
+	margin-bottom: 2.5rem;
+}
+
+.evelia-widget-title {
+	font-size: 1.05rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	margin-bottom: 1rem;
+}
+
+.evelia-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}

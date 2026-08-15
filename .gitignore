@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts (see bin/build-zip.sh - the installable zip is a
+# generated artifact, not a tracked source file)
+/dist/
+*.zip
+
+# Local WordPress test environments some contributors may create
+/wordpress/
+/wp-test/
+wp-config.php
+
+# Dependency directories, only relevant if a contributor adds tooling
+node_modules/
+vendor/

@@ -1,0 +1,112 @@
+/**
+ * Small utility classes used across templates.
+ */
+.evelia-text-center { text-align: center; }
+.evelia-mt-0 { margin-top: 0 !important; }
+.evelia-mb-0 { margin-bottom: 0 !important; }
+.evelia-flex { display: flex; }
+.evelia-flex-center { display: flex; align-items: center; justify-content: center; }
+.evelia-gap-sm { gap: 8px; }
+.evelia-gap-md { gap: 16px; }
+.evelia-hide { display: none !important; }
+
+@media (max-width: 768px) {
+	.evelia-hide-mobile { display: none !important; }
+}
+
+@media (min-width: 769px) {
+	.evelia-hide-desktop { display: none !important; }
+}
+
+.evelia-loading-shimmer {
+	background: linear-gradient(90deg, var(--evelia-color-border) 25%, var(--evelia-color-background) 37%, var(--evelia-color-border) 63%);
+	background-size: 400% 100%;
+	animation: evelia-shimmer 1.4s ease infinite;
+}
+
+@keyframes evelia-shimmer {
+	0% { background-position: 100% 50%; }
+	100% { background-position: 0 50%; }
+}
+
+.woocommerce-message,
+.woocommerce-error,
+.woocommerce-info,
+.woocommerce-noticeGroup mark {
+	border-top-color: var(--evelia-color-primary) !important;
+	border-radius: var(--evelia-radius-sm);
+}
+
+.woocommerce-error {
+	border-top-color: var(--evelia-color-error) !important;
+}
+
+/**
+ * Core WordPress content classes (captions, alignment, sticky posts,
+ * gallery captions, author-highlighted comments). Editorial/legacy
+ * content and classic-editor image captions rely on these existing.
+ */
+.alignleft {
+	float: left;
+	margin: 0.5em 1.5em 1em 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0.5em 0 1em 1.5em;
+}
+
+.aligncenter {
+	display: block;
+	margin: 1em auto;
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: 1.5em;
+}
+
+.wp-caption img {
+	display: block;
+	margin: 0 auto;
+}
+
+.wp-caption-text,
+.gallery-caption {
+	font-size: 0.85rem;
+	color: var(--evelia-color-text-light);
+	text-align: center;
+	padding: 0.5em 0;
+}
+
+.sticky {
+	border-inline-start: 3px solid var(--evelia-color-accent);
+	padding-inline-start: 1rem;
+}
+
+.bypostauthor {
+	background: var(--evelia-color-background);
+}
+
+/* Block editor style variations (see inc/blocks.php). */
+.is-style-evelia-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--evelia-color-text);
+	border: 1px solid var(--evelia-color-text);
+}
+
+.is-style-evelia-outline .wp-block-button__link:hover {
+	background: var(--evelia-color-text);
+	color: #fff;
+}
+
+.is-style-evelia-card {
+	background: var(--evelia-color-surface);
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-lg);
+	padding: 32px;
+}
+
+.is-style-evelia-dotted hr {
+	border-top: 2px dotted var(--evelia-color-border);
+}

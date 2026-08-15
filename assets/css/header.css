@@ -1,0 +1,361 @@
+/**
+ * Site header: announcement bar, main header, navigation, mobile menu.
+ * Header layout/behaviour is controlled entirely by Theme Options; this
+ * file only supplies the visual rules for the resulting data attributes
+ * and classes (see template-parts/header/*.php).
+ */
+.evelia-announcement-bar {
+	background: var(--evelia-announcement-bg, var(--evelia-color-primary));
+	color: var(--evelia-announcement-color, #fff);
+	text-align: center;
+	font-size: 0.85rem;
+	letter-spacing: 0.02em;
+	padding: 10px var(--evelia-container-padding);
+	position: relative;
+}
+
+.evelia-announcement-bar a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.evelia-announcement-bar__close {
+	position: absolute;
+	inset-inline-end: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.75;
+	line-height: 1;
+	font-size: 1rem;
+	padding: 4px;
+}
+
+.evelia-announcement-bar__close:hover {
+	opacity: 1;
+}
+
+.evelia-header {
+	background: var(--evelia-header-bg, var(--evelia-color-surface));
+	border-bottom: 1px solid var(--evelia-color-border);
+	position: relative;
+	z-index: 40;
+}
+
+.evelia-header.is-sticky {
+	position: sticky;
+	top: 0;
+}
+
+.evelia-header.is-scrolled {
+	box-shadow: var(--evelia-shadow-sm);
+}
+
+.evelia-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: var(--evelia-header-height);
+	max-width: var(--evelia-container-width);
+	margin-inline: auto;
+	padding-inline: var(--evelia-container-padding);
+}
+
+.evelia-header--layout-centered .evelia-header__inner {
+	flex-wrap: wrap;
+	justify-content: center;
+	text-align: center;
+}
+
+.evelia-logo img,
+.evelia-logo svg {
+	max-height: var(--evelia-logo-height, 44px);
+	width: auto;
+	display: block;
+}
+
+.evelia-logo {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.evelia-logo__text {
+	font-family: var(--evelia-font-heading);
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--evelia-color-text);
+}
+
+.evelia-primary-nav {
+	display: flex;
+}
+
+.evelia-primary-nav ul {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.evelia-primary-nav li {
+	position: relative;
+}
+
+.evelia-primary-nav a {
+	color: var(--evelia-color-text);
+	font-weight: 500;
+	font-size: 0.95rem;
+	display: inline-block;
+	padding: 8px 0;
+}
+
+.evelia-primary-nav a:hover {
+	color: var(--evelia-color-primary);
+}
+
+.evelia-primary-nav .menu-item-has-children > a::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-inline-end: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+	margin-inline-start: 6px;
+	vertical-align: middle;
+}
+
+.evelia-primary-nav .sub-menu {
+	display: none;
+	position: absolute;
+	inset-inline-start: 0;
+	top: 100%;
+	background: var(--evelia-color-surface);
+	box-shadow: var(--evelia-shadow-lg);
+	border-radius: var(--evelia-radius-md);
+	min-width: 220px;
+	padding: 12px;
+	list-style: none;
+	z-index: 50;
+}
+
+.evelia-primary-nav .menu-item-has-children:hover > .sub-menu,
+.evelia-primary-nav .menu-item-has-children:focus-within > .sub-menu {
+	display: block;
+}
+
+.evelia-primary-nav .sub-menu a {
+	padding: 8px 12px;
+	display: block;
+	border-radius: var(--evelia-radius-sm);
+}
+
+.evelia-primary-nav .sub-menu a:hover {
+	background: var(--evelia-color-background);
+}
+
+/* Mega menu */
+.evelia-primary-nav .menu-item-mega .sub-menu {
+	min-width: 640px;
+	display: none;
+	padding: 28px;
+}
+
+.evelia-primary-nav .menu-item-mega:hover > .sub-menu,
+.evelia-primary-nav .menu-item-mega:focus-within > .sub-menu {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+}
+
+.evelia-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+
+.evelia-icon-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: transparent;
+	border: none;
+	color: var(--evelia-color-text);
+	cursor: pointer;
+	transition: background var(--evelia-transition-fast);
+}
+
+.evelia-icon-btn:hover {
+	background: var(--evelia-color-background);
+}
+
+.evelia-icon-btn svg {
+	width: 20px;
+	height: 20px;
+}
+
+.evelia-cart-count {
+	position: absolute;
+	top: -2px;
+	inset-inline-end: -2px;
+	background: var(--evelia-color-accent);
+	color: #fff;
+	font-size: 0.65rem;
+	line-height: 1;
+	min-width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 3px;
+}
+
+.evelia-mobile-toggle {
+	display: none;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 8px;
+	color: var(--evelia-color-text);
+}
+
+.evelia-mobile-toggle svg {
+	width: 24px;
+	height: 24px;
+}
+
+@media (max-width: 1024px) {
+	.evelia-primary-nav { display: none; }
+	.evelia-mobile-toggle { display: inline-flex; }
+}
+
+.evelia-mobile-menu {
+	position: fixed;
+	inset: 0;
+	background: var(--evelia-color-surface);
+	z-index: 100;
+	transform: translateX(100%);
+	transition: transform var(--evelia-transition-base);
+	overflow-y: auto;
+	padding: 24px;
+}
+
+html[dir="rtl"] .evelia-mobile-menu {
+	transform: translateX(-100%);
+}
+
+.evelia-mobile-menu.is-open {
+	transform: translateX(0);
+}
+
+.evelia-mobile-menu__header {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 24px;
+}
+
+.evelia-mobile-menu ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.evelia-mobile-menu > ul > li {
+	border-bottom: 1px solid var(--evelia-color-border);
+}
+
+.evelia-mobile-menu a {
+	display: block;
+	padding: 16px 4px;
+	font-size: 1.05rem;
+	color: var(--evelia-color-text);
+}
+
+.evelia-mobile-menu .sub-menu {
+	padding-inline-start: 16px;
+	display: none;
+}
+
+.evelia-mobile-menu .menu-item-has-children.is-expanded .sub-menu {
+	display: block;
+}
+
+.evelia-mobile-menu-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(20, 20, 15, 0.4);
+	z-index: 90;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity var(--evelia-transition-base);
+}
+
+.evelia-mobile-menu-backdrop.is-open {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Search flyout */
+.evelia-search-flyout {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	background: var(--evelia-color-surface);
+	box-shadow: var(--evelia-shadow-lg);
+	z-index: 45;
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height var(--evelia-transition-base);
+}
+
+.evelia-search-flyout.is-open {
+	max-height: 140px;
+}
+
+.evelia-search-flyout .evelia-container {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 24px;
+}
+
+.evelia-search-form {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	gap: 8px;
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-pill);
+	padding: 6px 6px 6px 20px;
+}
+
+html[dir="rtl"] .evelia-search-form {
+	padding: 6px 20px 6px 6px;
+}
+
+.evelia-search-form .search-field {
+	flex: 1;
+	border: none;
+	padding: 8px 0;
+}
+
+.evelia-search-form .search-field:focus {
+	outline: none;
+}
+
+.evelia-search-form .search-submit {
+	flex-shrink: 0;
+}

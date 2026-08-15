@@ -1,0 +1,127 @@
+/**
+ * Base element styles, typography and accessibility helpers.
+ */
+html {
+	box-sizing: border-box;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+body {
+	margin: 0;
+	font-family: var(--evelia-font-body);
+	font-size: var(--evelia-font-size-base);
+	line-height: var(--evelia-line-height-base);
+	color: var(--evelia-color-text);
+	background-color: var(--evelia-color-background);
+	-webkit-font-smoothing: antialiased;
+}
+
+body.rtl {
+	font-family: var(--evelia-font-arabic), var(--evelia-font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--evelia-font-heading);
+	font-weight: 600;
+	line-height: 1.2;
+	margin: 0 0 0.6em;
+	color: var(--evelia-color-text);
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); }
+
+p {
+	margin: 0 0 1.2em;
+}
+
+a {
+	color: var(--evelia-color-primary);
+	text-decoration: none;
+	transition: color var(--evelia-transition-fast);
+}
+
+a:hover,
+a:focus {
+	color: var(--evelia-color-accent);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+ul, ol {
+	padding-inline-start: 1.4em;
+}
+
+figure {
+	margin: 0;
+}
+
+hr {
+	border: none;
+	border-top: 1px solid var(--evelia-color-border);
+	margin: 2.5em 0;
+}
+
+:focus-visible {
+	outline: 2px solid var(--evelia-color-accent);
+	outline-offset: 2px;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+.skip-link {
+	position: absolute;
+	top: -60px;
+	inset-inline-start: 0;
+	z-index: 100000;
+	background: var(--evelia-color-primary);
+	color: #fff;
+	padding: 12px 20px;
+	transition: top var(--evelia-transition-fast);
+}
+
+.skip-link:focus {
+	top: 0;
+}
+
+/* Respect reduced-motion preference (accessibility + performance). */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Data-driven, JS-free reveal-on-scroll animation hook (see theme.js). */
+[data-evelia-animate] {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity var(--evelia-transition-slow), transform var(--evelia-transition-slow);
+}
+
+[data-evelia-animate].is-visible,
+.no-js [data-evelia-animate] {
+	opacity: 1;
+	transform: none;
+}

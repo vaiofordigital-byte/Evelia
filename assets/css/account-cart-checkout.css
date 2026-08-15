@@ -1,0 +1,115 @@
+/**
+ * Cart, checkout and My Account UX/conversion improvements.
+ */
+.evelia-cart-trust-strip,
+.evelia-checkout-trust-strip {
+	display: flex;
+	gap: 24px;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin: 24px 0;
+	padding: 18px;
+	background: var(--evelia-color-background);
+	border-radius: var(--evelia-radius-md);
+	font-size: 0.85rem;
+	color: var(--evelia-color-text-light);
+}
+
+.evelia-cart-trust-strip span,
+.evelia-checkout-trust-strip span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.evelia-cart-trust-strip svg,
+.evelia-checkout-trust-strip svg {
+	width: 18px;
+	height: 18px;
+	color: var(--evelia-color-primary);
+}
+
+.woocommerce table.shop_table {
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-md);
+	overflow: hidden;
+}
+
+.woocommerce table.shop_table th {
+	background: var(--evelia-color-background);
+	font-family: var(--evelia-font-heading);
+	font-weight: 600;
+}
+
+.woocommerce-cart-form .product-thumbnail img {
+	border-radius: var(--evelia-radius-sm);
+	width: 80px;
+}
+
+.evelia-cart-upsells {
+	margin-top: 40px;
+}
+
+.woocommerce-checkout #order_review {
+	background: var(--evelia-color-background);
+	border-radius: var(--evelia-radius-md);
+	padding: 24px;
+}
+
+.woocommerce-checkout .form-row label {
+	font-weight: 500;
+}
+
+.evelia-free-shipping-bar {
+	background: var(--evelia-color-surface);
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-pill);
+	padding: 6px;
+	margin-bottom: 20px;
+}
+
+.evelia-free-shipping-bar__track {
+	background: var(--evelia-color-border);
+	border-radius: var(--evelia-radius-pill);
+	height: 8px;
+	overflow: hidden;
+}
+
+.evelia-free-shipping-bar__fill {
+	height: 100%;
+	background: var(--evelia-color-primary);
+	transition: width var(--evelia-transition-base);
+}
+
+.evelia-free-shipping-bar__text {
+	text-align: center;
+	font-size: 0.8rem;
+	margin-top: 6px;
+	color: var(--evelia-color-text-light);
+}
+
+.woocommerce-MyAccount-navigation ul {
+	list-style: none;
+	padding: 0;
+}
+
+.woocommerce-MyAccount-navigation li {
+	border-bottom: 1px solid var(--evelia-color-border);
+}
+
+.woocommerce-MyAccount-navigation li a {
+	display: block;
+	padding: 12px 4px;
+}
+
+.woocommerce-MyAccount-navigation li.is-active a {
+	color: var(--evelia-color-primary);
+	font-weight: 600;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content {
+	background: var(--evelia-color-surface);
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-md);
+	padding: 32px;
+}
