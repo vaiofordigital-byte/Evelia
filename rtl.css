@@ -1,0 +1,36 @@
+/**
+ * Evelia RTL refinements (Arabic and other right-to-left locales).
+ *
+ * Nearly all of this theme's layout CSS already uses logical
+ * properties (margin-inline-*, inset-inline-*, text-align via flexbox
+ * alignment, etc. - see assets/css/*.css), so it mirrors correctly
+ * without any overrides at all. Anything that DOES need an explicit
+ * RTL variant (icon-direction flips, off-canvas slide direction,
+ * before/after clip-path, seal placement) already ships as a
+ * `html[dir="rtl"] ...` rule right next to the LTR rule it overrides,
+ * co-located in the relevant assets/css/*.css file instead of
+ * duplicated here, which keeps each component's full behaviour in one
+ * place. This stylesheet only holds the handful of truly global,
+ * typography-level RTL adjustments that don't belong to one component.
+ */
+
+/* Latin-style letter-spacing/tracking on uppercase labels looks wrong
+ * applied to Arabic script (which has no case and different spacing
+ * rules), so it is neutralised for RTL locales. */
+.evelia-eyebrow,
+.evelia-hero__eyebrow,
+.evelia-footer__heading,
+.evelia-widget-title,
+.evelia-badge,
+.evelia-skin-type-badge {
+	letter-spacing: 0;
+}
+
+/* Star rating glyphs and numeric prices should stay visually
+ * left-to-right even inside an RTL flow. */
+.star-rating,
+.evelia-testimonial-card__stars,
+.woocommerce span.price,
+.evelia-product-card__price {
+	unicode-bidi: isolate;
+}

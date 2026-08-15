@@ -22,9 +22,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Register a single, unobtrusive Customizer panel that links out to
  * the full Theme Options screen, and keep Site Identity active.
  *
+ * The custom control class is only defined once we're actually inside
+ * a Customizer request, because `WP_Customize_Control` itself is only
+ * autoloaded by WordPress core at that point - defining a class that
+ * extends it any earlier (e.g. on a plain front-end request or WP-CLI
+ * bootstrap) would fatal.
+ *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
  */
 function evelia_customize_register( $wp_customize ) {
+	require_once EVELIA_DIR . '/inc/class-evelia-customize-link-control.php';
+
 	$wp_customize->add_setting(
 		'evelia_options_link_notice',
 		array(
@@ -52,24 +60,6 @@ function evelia_customize_register( $wp_customize ) {
 	);
 }
 add_action( 'customize_register', 'evelia_customize_register' );
-
-/**
- * Minimal custom control that renders a link/button instead of an
- * input - used purely to guide users to the real options screen.
- */
-class Evelia_Customize_Link_Control extends WP_Customize_Control {
-	/**
-	 * Render the control content.
-	 */
-	public function render_content() {
-		printf(
-			'<p>%s</p><a class="button button-primary" href="%s">%s</a>',
-			esc_html__( 'Header layouts, homepage sections, product/shop page controls, cart & checkout UX, global design tokens, and Saudi Business Verification are all managed in one fast, dedicated screen.', 'evelia' ),
-			esc_url( admin_url( 'admin.php?page=evelia-theme-options' ) ),
-			esc_html__( 'Open Theme Options', 'evelia' )
-		);
-	}
-}
 
 /**
  * Output the custom logo/site icon/background exactly as WordPress

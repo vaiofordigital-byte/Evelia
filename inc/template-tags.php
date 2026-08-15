@@ -14,24 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Settings are stored as a single serialized array in wp_options
  * (`evelia_theme_options`) so the whole "hundreds of settings" surface
- * costs exactly one autoloaded row, and is cached in-memory for the
- * rest of the request after the first call.
+ * costs exactly one autoloaded row. On every request, that saved array
+ * is merged over the *complete* schema-declared defaults (see
+ * evelia_get_effective_options()) so every field behaves correctly
+ * from the very first page load - a store owner should never have to
+ * open and re-save Theme Options just to get sensible defaults.
  *
  * @param string $key     Dot-notation key, e.g. 'header.sticky' or 'colors.primary'.
- * @param mixed  $default Fallback value if not set.
+ * @param mixed  $default Fallback value for keys that aren't declared in the schema at all.
  * @return mixed
  */
 function evelia_get_option( $key, $default = '' ) {
-	static $options = null;
-
-	if ( null === $options ) {
-		$options = get_option( 'evelia_theme_options', array() );
-
-		if ( ! is_array( $options ) ) {
-			$options = array();
-		}
-	}
-
+	$options  = evelia_get_effective_options();
 	$segments = explode( '.', $key );
 	$value    = $options;
 
@@ -47,11 +41,119 @@ function evelia_get_option( $key, $default = '' ) {
 }
 
 /**
+ * The full effective options tree: schema defaults deep-merged with
+ * whatever has actually been saved, cached for the rest of the request.
+ *
+ * @return array
+ */
+function evelia_get_effective_options() {
+	if ( ! isset( $GLOBALS['evelia_effective_options'] ) ) {
+		$saved = get_option( 'evelia_theme_options', array() );
+		$saved = is_array( $saved ) ? $saved : array();
+
+		$GLOBALS['evelia_effective_options'] = evelia_merge_options_over_defaults( evelia_get_default_options(), $saved );
+	}
+
+	return $GLOBALS['evelia_effective_options'];
+}
+
+/**
+ * Build the complete default option tree from the Theme Options schema
+ * (fields.php) plus the homepage sections/blocks defaults, so it always
+ * matches exactly what a fresh, never-saved install should look like.
+ *
+ * @return array
+ */
+function evelia_get_default_options() {
+	static $defaults = null;
+
+	if ( null !== $defaults ) {
+		return $defaults;
+	}
+
+	$defaults = array();
+
+	foreach ( evelia_theme_options_schema() as $tab_key => $fields ) {
+		foreach ( $fields as $field ) {
+			evelia_options_set( $defaults, $tab_key . '.' . $field['key'], $field['default'] ?? '' );
+		}
+	}
+
+	$default_sections = evelia_default_homepage_sections();
+	$defaults['homepage']['sections'] = $default_sections;
+
+	$block_field_defaults = array();
+	foreach ( evelia_homepage_block_fields() as $field ) {
+		$block_field_defaults[ $field['key'] ] = $field['default'] ?? '';
+	}
+
+	$defaults['homepage']['blocks'] = array();
+	foreach ( $default_sections as $section ) {
+		$defaults['homepage']['blocks'][ $section['id'] ] = $block_field_defaults;
+	}
+
+	return $defaults;
+}
+
+/**
+ * Merge saved settings over the schema defaults. Associative (string
+ * keyed) arrays merge key-by-key so partially-saved tabs still fall
+ * back correctly field-by-field; sequential list arrays (e.g. the
+ * homepage section order) are replaced wholesale by a non-empty saved
+ * value instead of merged index-by-index, since order/identity matter
+ * there and defaults would otherwise bleed through positionally.
+ *
+ * @param array $defaults Schema defaults.
+ * @param array $saved    Saved values (already sanitized on write).
+ * @return array
+ */
+function evelia_merge_options_over_defaults( $defaults, $saved ) {
+	if ( ! is_array( $defaults ) ) {
+		return $saved;
+	}
+
+	if ( ! is_array( $saved ) ) {
+		return $defaults;
+	}
+
+	if ( evelia_is_list_array( $saved ) ) {
+		return ! empty( $saved ) ? $saved : $defaults;
+	}
+
+	$result = $defaults;
+
+	foreach ( $saved as $key => $value ) {
+		if ( isset( $result[ $key ] ) && is_array( $result[ $key ] ) && is_array( $value ) ) {
+			$result[ $key ] = evelia_merge_options_over_defaults( $result[ $key ], $value );
+		} else {
+			$result[ $key ] = $value;
+		}
+	}
+
+	return $result;
+}
+
+/**
+ * Whether an array is a plain sequential list (keys 0..n-1).
+ *
+ * @param array $array Array to test.
+ * @return bool
+ */
+function evelia_is_list_array( $array ) {
+	if ( ! is_array( $array ) || empty( $array ) ) {
+		return false;
+	}
+
+	return array_keys( $array ) === range( 0, count( $array ) - 1 );
+}
+
+/**
  * Force a re-read of Theme Options on the next evelia_get_option() call.
  * Used right after saving settings in the same request.
  */
 function evelia_flush_options_cache() {
 	wp_cache_delete( 'alloptions', 'options' );
+	$GLOBALS['evelia_effective_options'] = null;
 }
 
 /**

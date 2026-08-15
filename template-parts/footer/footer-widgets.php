@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'x'         => 'x',
 			);
 			foreach ( $evelia_socials as $evelia_key => $evelia_icon_key ) :
-				$evelia_url = evelia_get_option( 'social.' . $evelia_key );
+				$evelia_url = evelia_get_option( 'social_seo.social.' . $evelia_key );
 				if ( ! $evelia_url ) {
 					continue;
 				}

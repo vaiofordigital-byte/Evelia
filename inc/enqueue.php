@@ -39,6 +39,18 @@ function evelia_enqueue_assets() {
 
 	evelia_enqueue_fonts();
 
+	/*
+	 * Explicit RTL stylesheet. WordPress core's automatic "-rtl.css"
+	 * swap only applies to stylesheets that opt in via
+	 * `wp_style_add_data( $handle, 'rtl', 'replace' )`, so this theme
+	 * enqueues its own rtl.css directly whenever `is_rtl()` is true
+	 * (Arabic locale or any other RTL language), loaded last so its
+	 * logical-property-friendly overrides always win.
+	 */
+	if ( is_rtl() ) {
+		wp_enqueue_style( 'evelia-rtl', EVELIA_URI . '/rtl.css', array( 'evelia-utilities' ), $ver );
+	}
+
 	// Front-end behaviour: sticky header, mobile menu, announcement bar dismiss, reveal animations.
 	wp_enqueue_script( 'evelia-theme', EVELIA_URI . '/assets/js/theme.js', array(), $ver, true );
 
@@ -119,12 +131,12 @@ add_action( 'enqueue_block_editor_assets', 'evelia_block_editor_assets' );
  * @return string
  */
 function evelia_get_dynamic_css() {
-	$colors = evelia_get_option( 'colors', array() );
-	$type   = evelia_get_option( 'typography', array() );
-	$layout = evelia_get_option( 'layout', array() );
+	$colors = evelia_get_option( 'design.colors', array() );
+	$type   = evelia_get_option( 'design.typography', array() );
+	$layout = evelia_get_option( 'design.layout', array() );
 	$header = evelia_get_option( 'header', array() );
 	$shop   = evelia_get_option( 'shop', array() );
-	$button = evelia_get_option( 'buttons', array() );
+	$button = evelia_get_option( 'design.buttons', array() );
 
 	$map = array(
 		'--evelia-color-primary'      => $colors['primary'] ?? null,

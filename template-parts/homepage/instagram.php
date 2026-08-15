@@ -37,7 +37,7 @@ if ( empty( $evelia_ids ) ) {
 	return;
 }
 
-$evelia_handle = evelia_get_option( 'social.instagram' );
+$evelia_handle = evelia_get_option( 'social_seo.social.instagram' );
 
 evelia_homepage_section_open( 'instagram', array( 'evelia-section--tight' ) );
 ?>

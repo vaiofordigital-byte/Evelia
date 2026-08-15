@@ -252,6 +252,31 @@ function evelia_options_render_tab_fields( $tab_key, $fields, $options ) {
 }
 
 /**
+ * Normalize a raw submitted value before it reaches a WordPress core
+ * sanitize function. Checkboxes are simply absent from $_POST when
+ * unchecked (becomes `false`); any other field that is unexpectedly
+ * missing (a partial/manual POST, a field temporarily hidden by a
+ * `show_if` rule, etc.) falls back to its declared default rather
+ * than `null`, since passing `null` into `sanitize_text_field()` and
+ * friends is deprecated as of PHP 8.1.
+ *
+ * @param mixed $raw   Raw value (possibly null).
+ * @param array $field Field definition.
+ * @return mixed
+ */
+function evelia_options_normalize_raw( $raw, $field ) {
+	if ( null !== $raw ) {
+		return $raw;
+	}
+
+	if ( 'toggle' === $field['type'] ) {
+		return false;
+	}
+
+	return $field['default'] ?? '';
+}
+
+/**
  * Sanitize one submitted value according to its field definition.
  *
  * @param array $field Field definition.
@@ -310,11 +335,7 @@ function evelia_options_sanitize_all( $input ) {
 
 		foreach ( $fields as $field ) {
 			$raw = evelia_options_dig( $tab_input, $field['key'], null );
-
-			// Checkboxes are absent from $_POST entirely when unchecked.
-			if ( null === $raw && 'toggle' === $field['type'] ) {
-				$raw = false;
-			}
+			$raw = evelia_options_normalize_raw( $raw, $field );
 
 			$sanitized = evelia_options_sanitize_value( $field, $raw );
 			evelia_options_set( $clean, $tab_key . '.' . $field['key'], $sanitized );
@@ -404,10 +425,7 @@ function evelia_sanitize_homepage_blocks( $blocks ) {
 
 		foreach ( $field_schema as $field ) {
 			$raw = $raw_block[ $field['key'] ] ?? null;
-
-			if ( null === $raw && 'toggle' === $field['type'] ) {
-				$raw = false;
-			}
+			$raw = evelia_options_normalize_raw( $raw, $field );
 
 			$clean_block[ $field['key'] ] = evelia_options_sanitize_value( $field, $raw );
 		}

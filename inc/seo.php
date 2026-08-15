@@ -100,7 +100,7 @@ function evelia_get_seo_description() {
 		return $post ? wp_trim_words( wp_strip_all_tags( $post->post_content ), 35 ) : '';
 	}
 
-	return evelia_get_option( 'seo.default_description', get_bloginfo( 'description' ) );
+	return evelia_get_option( 'social_seo.seo.default_description', get_bloginfo( 'description' ) );
 }
 
 /**
@@ -111,7 +111,7 @@ function evelia_get_seo_image() {
 		return get_the_post_thumbnail_url( get_the_ID(), 'large' );
 	}
 
-	$fallback_id = evelia_get_option( 'seo.default_share_image_id' );
+	$fallback_id = evelia_get_option( 'social_seo.seo.default_share_image_id' );
 
 	return $fallback_id ? wp_get_attachment_image_url( $fallback_id, 'large' ) : '';
 }
@@ -186,10 +186,10 @@ function evelia_output_organization_schema() {
 
 	$socials = array_filter(
 		array(
-			evelia_get_option( 'social.instagram' ),
-			evelia_get_option( 'social.facebook' ),
-			evelia_get_option( 'social.tiktok' ),
-			evelia_get_option( 'social.x' ),
+			evelia_get_option( 'social_seo.social.instagram' ),
+			evelia_get_option( 'social_seo.social.facebook' ),
+			evelia_get_option( 'social_seo.social.tiktok' ),
+			evelia_get_option( 'social_seo.social.x' ),
 		)
 	);
 
