@@ -130,12 +130,12 @@
 }
 
 @media (max-width: 480px) {
-	.sbc-verify-seal-wrapper {
+	.sbc-verify-seal-wrapper:not(.evelia-sbc-no-mobile-shrink) {
 		transform: scale(0.85);
 		transform-origin: bottom left;
 	}
 
-	html[dir="rtl"] .sbc-verify-seal-wrapper {
+	html[dir="rtl"] .sbc-verify-seal-wrapper:not(.evelia-sbc-no-mobile-shrink) {
 		transform-origin: bottom right;
 	}
 }
