@@ -1,0 +1,141 @@
+/**
+ * Site footer.
+ */
+.evelia-footer {
+	background: var(--evelia-footer-bg, var(--evelia-color-primary-dark));
+	color: var(--evelia-footer-color, #f4f1ea);
+	padding-block: 64px 24px;
+}
+
+.evelia-footer a {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.evelia-footer a:hover {
+	opacity: 1;
+	color: var(--evelia-color-accent);
+}
+
+.evelia-footer__grid {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	gap: 40px;
+	max-width: var(--evelia-container-width);
+	margin-inline: auto;
+	padding-inline: var(--evelia-container-padding);
+}
+
+@media (max-width: 900px) {
+	.evelia-footer__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.evelia-footer__grid {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+}
+
+.evelia-footer__brand .evelia-logo__text {
+	color: inherit;
+}
+
+.evelia-footer__about {
+	margin-top: 16px;
+	opacity: 0.8;
+	max-width: 320px;
+}
+
+.evelia-footer__heading {
+	font-family: var(--evelia-font-heading);
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	margin-bottom: 18px;
+	color: inherit;
+}
+
+.evelia-footer__grid ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.evelia-footer__social {
+	display: flex;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.evelia-footer__social a {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.evelia-footer__social svg {
+	width: 16px;
+	height: 16px;
+}
+
+.evelia-footer__newsletter input[type="email"] {
+	width: 100%;
+}
+
+.evelia-footer__bottom {
+	max-width: var(--evelia-container-width);
+	margin-inline: auto;
+	padding: 24px var(--evelia-container-padding) 0;
+	margin-top: 48px;
+	border-top: 1px solid rgba(255, 255, 255, 0.15);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
+.evelia-footer__payment-icons {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.evelia-footer__payment-icons img {
+	height: 22px;
+	width: auto;
+	border-radius: 4px;
+}
+
+/* Saudi Business Verification seal container (position controlled via inline CSS vars). */
+.sbc-verify-seal-wrapper {
+	position: fixed;
+	z-index: 9999;
+	inset-inline-start: var(--evelia-sbc-left, 16px);
+	inset-inline-end: var(--evelia-sbc-right, auto);
+	bottom: var(--evelia-sbc-bottom, 16px);
+	top: var(--evelia-sbc-top, auto);
+}
+
+@media (max-width: 480px) {
+	.sbc-verify-seal-wrapper {
+		transform: scale(0.85);
+		transform-origin: bottom left;
+	}
+
+	html[dir="rtl"] .sbc-verify-seal-wrapper {
+		transform-origin: bottom right;
+	}
+}

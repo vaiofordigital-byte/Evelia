@@ -1,0 +1,54 @@
+/*
+Theme Name: Evelia
+Theme URI: https://github.com/vaiofordigital-byte/Evelia
+Author: Evelia Studio
+Author URI: https://github.com/vaiofordigital-byte
+Description: Evelia is a premium, performance-focused WordPress + WooCommerce theme for luxury skincare and beauty brands. It ships with a dependency-free "Theme Options" control center (header layouts, homepage section builder, product & shop page controls, cart/checkout UX, and a global design system with desktop/tablet/mobile values), first-class WooCommerce support (variations, related products, upsells, cross-sells, reviews), luxury-skincare product fields (ingredients, benefits, skin type, how to use, before/after), full Arabic RTL support, and an official Saudi Business Verification seal integration.
+Requires at least: 6.3
+Tested up to: 6.6
+Requires PHP: 7.4
+WC requires at least: 8.0
+WC tested up to: 9.3
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: evelia
+Domain Path: /languages
+Tags: e-commerce, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-width-template, rtl-language-support, translation-ready, theme-options
+
+Evelia is distributed under the terms of the GNU GPL v2 (or later),
+as published by the Free Software Foundation. See LICENSE for the
+complete text, or https://www.gnu.org/licenses/gpl-2.0.html
+
+This stylesheet intentionally stays minimal. WordPress requires a
+style.css with the theme header above so the theme can be identified
+and activated; the actual design system (tokens, layout, components,
+WooCommerce styling, etc.) lives in small, independently cacheable
+files under assets/css/ and is enqueued in inc/enqueue.php. That keeps
+the CSS componentised the same way the original React project split
+styling by component, and lets the browser cache each concern on its
+own instead of re-downloading one large monolithic file whenever any
+part of the design changes.
+*/
+
+/* Minimal safety-net reset in case assets fail to load for any reason. */
+html {
+	box-sizing: border-box;
+	-webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}

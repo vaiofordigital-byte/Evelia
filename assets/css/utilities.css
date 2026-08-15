@@ -1,0 +1,42 @@
+/**
+ * Small utility classes used across templates.
+ */
+.evelia-text-center { text-align: center; }
+.evelia-mt-0 { margin-top: 0 !important; }
+.evelia-mb-0 { margin-bottom: 0 !important; }
+.evelia-flex { display: flex; }
+.evelia-flex-center { display: flex; align-items: center; justify-content: center; }
+.evelia-gap-sm { gap: 8px; }
+.evelia-gap-md { gap: 16px; }
+.evelia-hide { display: none !important; }
+
+@media (max-width: 768px) {
+	.evelia-hide-mobile { display: none !important; }
+}
+
+@media (min-width: 769px) {
+	.evelia-hide-desktop { display: none !important; }
+}
+
+.evelia-loading-shimmer {
+	background: linear-gradient(90deg, var(--evelia-color-border) 25%, var(--evelia-color-background) 37%, var(--evelia-color-border) 63%);
+	background-size: 400% 100%;
+	animation: evelia-shimmer 1.4s ease infinite;
+}
+
+@keyframes evelia-shimmer {
+	0% { background-position: 100% 50%; }
+	100% { background-position: 0 50%; }
+}
+
+.woocommerce-message,
+.woocommerce-error,
+.woocommerce-info,
+.woocommerce-noticeGroup mark {
+	border-top-color: var(--evelia-color-primary) !important;
+	border-radius: var(--evelia-radius-sm);
+}
+
+.woocommerce-error {
+	border-top-color: var(--evelia-color-error) !important;
+}

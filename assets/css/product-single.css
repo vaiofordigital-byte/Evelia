@@ -1,0 +1,287 @@
+/**
+ * Single product page: gallery, summary, badges, tabs, skincare fields,
+ * trust strip, related/upsell/cross-sell rails.
+ */
+.evelia-product {
+	display: grid;
+	grid-template-columns: var(--evelia-product-gallery-width, 58%) 1fr;
+	gap: 56px;
+	align-items: flex-start;
+}
+
+.evelia-product.evelia-gallery-right {
+	grid-template-columns: 1fr var(--evelia-product-gallery-width, 58%);
+}
+
+.evelia-product.evelia-gallery-right .evelia-product__gallery { order: 2; }
+
+@media (max-width: 900px) {
+	.evelia-product {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+
+	.evelia-product.evelia-gallery-right .evelia-product__gallery { order: 0; }
+}
+
+.evelia-product__gallery .woocommerce-product-gallery {
+	position: relative;
+}
+
+.evelia-product__gallery .flex-control-thumbs {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 10px;
+	margin-top: 12px;
+	list-style: none;
+	padding: 0;
+}
+
+.evelia-product__gallery .flex-control-thumbs img {
+	border-radius: var(--evelia-radius-sm);
+	border: 1px solid var(--evelia-color-border);
+	cursor: pointer;
+	opacity: 0.75;
+}
+
+.evelia-product__gallery .flex-control-thumbs img.flex-active {
+	opacity: 1;
+	border-color: var(--evelia-color-primary);
+}
+
+.evelia-product__summary {
+	position: sticky;
+	top: calc(var(--evelia-header-height) + 24px);
+}
+
+@media (max-width: 900px) {
+	.evelia-product__summary { position: static; }
+}
+
+.evelia-product__summary .evelia-badges {
+	position: static;
+	flex-direction: row;
+	margin-bottom: 12px;
+}
+
+.evelia-product__summary .product_title {
+	margin-bottom: 8px;
+}
+
+.evelia-product__summary .price {
+	font-size: 1.4rem;
+	color: var(--evelia-color-text);
+	margin-bottom: 4px;
+	display: block;
+}
+
+.evelia-product__summary.evelia-price-below-title .price { order: 2; }
+.evelia-product__summary.evelia-price-above-title .product_title { order: 2; }
+.evelia-product__summary.evelia-price-above-title,
+.evelia-product__summary.evelia-price-below-title {
+	display: flex;
+	flex-direction: column;
+}
+
+.woocommerce div.product form.cart {
+	margin-top: 1.5rem;
+}
+
+.woocommerce div.product form.cart .quantity {
+	margin-inline-end: 12px;
+}
+
+.woocommerce div.product form.cart .button {
+	min-width: 220px;
+}
+
+.evelia-cta-full form.cart .button {
+	width: 100%;
+	min-width: 0;
+}
+
+.evelia-stock-note {
+	font-size: 0.85rem;
+	color: var(--evelia-color-text-light);
+	margin: 8px 0;
+}
+
+.evelia-stock-note.is-low {
+	color: var(--evelia-color-accent);
+	font-weight: 600;
+}
+
+/* Trust strip under Add to cart */
+.evelia-trust-strip {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin-top: 24px;
+	padding-top: 24px;
+	border-top: 1px solid var(--evelia-color-border);
+}
+
+.evelia-trust-strip__item {
+	text-align: center;
+	font-size: 0.8rem;
+	color: var(--evelia-color-text-light);
+}
+
+.evelia-trust-strip__item svg {
+	width: 22px;
+	height: 22px;
+	color: var(--evelia-color-primary);
+	margin-bottom: 6px;
+}
+
+/* Skin type badges */
+.evelia-skin-types {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 12px 0;
+}
+
+.evelia-skin-type-badge {
+	font-size: 0.75rem;
+	padding: 4px 12px;
+	border-radius: var(--evelia-radius-pill);
+	background: var(--evelia-color-background);
+	border: 1px solid var(--evelia-color-border);
+	color: var(--evelia-color-text-light);
+}
+
+/* Product tabs (WooCommerce core tabs + custom Ingredients / How to use / Benefits). */
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	border: none !important;
+	padding: 0 !important;
+	margin-bottom: 24px !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+	border: 1px solid var(--evelia-color-border) !important;
+	background: var(--evelia-color-surface) !important;
+	border-radius: var(--evelia-radius-pill) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after {
+	display: none !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+	padding: 10px 22px !important;
+	display: inline-block;
+	color: var(--evelia-color-text) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	background: var(--evelia-color-primary) !important;
+	border-color: var(--evelia-color-primary) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+	color: #fff !important;
+}
+
+.evelia-ingredients-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 12px;
+	list-style: none;
+	padding: 0;
+}
+
+.evelia-ingredients-list li {
+	background: var(--evelia-color-background);
+	border-radius: var(--evelia-radius-sm);
+	padding: 10px 14px;
+	font-size: 0.9rem;
+}
+
+.evelia-benefits-list,
+.evelia-how-to-use-list {
+	display: grid;
+	gap: 16px;
+}
+
+.evelia-benefit-item,
+.evelia-usage-step {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+}
+
+.evelia-usage-step__index {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--evelia-color-primary);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+.evelia-benefit-item svg {
+	color: var(--evelia-color-primary);
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	margin-top: 3px;
+}
+
+/* Related / Upsells / Cross-sells */
+.evelia-product-rail {
+	margin-top: 72px;
+}
+
+.evelia-product-rail__heading {
+	font-size: 1.4rem;
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.woocommerce .related.products ul.products,
+.woocommerce .upsells.products ul.products,
+.woocommerce .cross-sells ul.products {
+	grid-template-columns: repeat(4, 1fr) !important;
+}
+
+@media (max-width: 1024px) {
+	.woocommerce .related.products ul.products,
+	.woocommerce .upsells.products ul.products,
+	.woocommerce .cross-sells ul.products {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+/* Reviews */
+#reviews .comment-form-rating select {
+	width: auto;
+}
+
+#reviews .commentlist {
+	list-style: none;
+	padding: 0;
+}
+
+#reviews .comment_container {
+	display: flex;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+#reviews .avatar {
+	border-radius: 50%;
+	width: 48px;
+	height: 48px;
+}
