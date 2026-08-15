@@ -21,7 +21,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<h2 class="evelia-post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 
 		<?php if ( is_singular() ) : ?>
-			<div class="evelia-post-card__content"><?php the_content(); ?></div>
+			<div class="evelia-post-card__content">
+				<?php
+				the_content();
+				wp_link_pages(
+					array(
+						'before' => '<nav class="evelia-page-links">' . esc_html__( 'Pages:', 'evelia' ),
+						'after'  => '</nav>',
+					)
+				);
+				?>
+			</div>
+			<?php
+			$evelia_tags = get_the_tag_list( '', ', ' );
+			if ( $evelia_tags ) :
+				?>
+				<p class="evelia-post-card__tags">
+					<span class="evelia-visually-hidden"><?php esc_html_e( 'Tagged:', 'evelia' ); ?></span>
+					<?php echo wp_kses_post( $evelia_tags ); ?>
+				</p>
+			<?php endif; ?>
 		<?php else : ?>
 			<div class="evelia-post-card__excerpt"><?php the_excerpt(); ?></div>
 			<a class="evelia-btn evelia-btn--sm evelia-btn--secondary" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read more', 'evelia' ); ?></a>

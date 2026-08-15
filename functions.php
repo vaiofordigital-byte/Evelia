@@ -56,6 +56,7 @@ $evelia_includes = array(
 	'inc/security.php',
 	'inc/seo.php',
 	'inc/customizer.php',
+	'inc/blocks.php',
 	'inc/admin-assets.php',
 	'inc/theme-options/class-evelia-theme-options.php',
 	'inc/theme-options/fields.php',

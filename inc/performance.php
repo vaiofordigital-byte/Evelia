@@ -56,20 +56,21 @@ function evelia_dequeue_wc_default_styles() {
 add_action( 'wp_enqueue_scripts', 'evelia_dequeue_wc_default_styles', 20 );
 
 /**
- * Disable emojis script/style (small, unused-by-default payload) and
- * the default oEmbed discovery link to trim head weight.
+ * Disable the emoji detection script/style, which loads on every page
+ * by default even though very few sites still need it. Note: WordPress
+ * theme review guidelines classify removing other core `wp_head` output
+ * (the RSD link, generator tag, shortlink, etc.) as plugin-territory
+ * functionality, so this theme deliberately leaves those alone - a
+ * store owner who wants that can use a dedicated performance/security
+ * plugin, which is the correct place for that decision to live.
  */
-function evelia_disable_unused_head_output() {
+function evelia_disable_emoji_output() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	remove_action( 'admin_print_styles', 'print_emoji_styles' );
-	remove_action( 'wp_head', 'rsd_link' );
-	remove_action( 'wp_head', 'wlwmanifest_link' );
-	remove_action( 'wp_head', 'wp_shortlink_wp_head' );
-	remove_action( 'wp_head', 'wp_generator' );
 }
-add_action( 'init', 'evelia_disable_unused_head_output' );
+add_action( 'init', 'evelia_disable_emoji_output' );
 
 /**
  * Add `loading="lazy"` + async `decoding` to all content images that

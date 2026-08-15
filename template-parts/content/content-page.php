@@ -21,6 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php endif; ?>
 
 	<div class="evelia-page-content__body">
-		<?php the_content(); ?>
+		<?php
+		the_content();
+		wp_link_pages(
+			array(
+				'before' => '<nav class="evelia-page-links">' . esc_html__( 'Pages:', 'evelia' ),
+				'after'  => '</nav>',
+			)
+		);
+		?>
 	</div>
 </article>

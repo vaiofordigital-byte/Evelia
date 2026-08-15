@@ -16,9 +16,18 @@ Text Domain: evelia
 Domain Path: /languages
 Tags: e-commerce, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-width-template, rtl-language-support, translation-ready, theme-options
 
-Evelia is distributed under the terms of the GNU GPL v2 (or later),
-as published by the Free Software Foundation. See LICENSE for the
-complete text, or https://www.gnu.org/licenses/gpl-2.0.html
+Evelia WordPress Theme, Copyright 2026 Evelia Studio.
+Evelia is distributed under the terms of the GNU General Public
+License v2 (or later), as published by the Free Software Foundation.
+See LICENSE for the complete text, or
+https://www.gnu.org/licenses/gpl-2.0.html
+
+Evelia bundles the following third-party resources:
+- Playfair Display, Jost and Tajawal fonts (SIL Open Font License 1.1),
+  loaded from Google Fonts by default - see inc/enqueue.php.
+No other third-party code, images, or icon libraries are bundled;
+all icons are original inline SVG authored for this theme
+(assets/images and inc/template-tags.php).
 
 This stylesheet intentionally stays minimal. WordPress requires a
 style.css with the theme header above so the theme can be identified

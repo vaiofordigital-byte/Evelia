@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Decorative botanical placeholder illustration">
+	<rect width="800" height="1000" fill="#faf7f2"/>
+	<g fill="none" stroke="#2f4f3e" stroke-width="2" opacity="0.55">
+		<path d="M400 850 C 380 650, 420 450, 400 150"/>
+		<path d="M400 300 C 330 260, 260 280, 220 350"/>
+		<path d="M400 300 C 470 260, 540 280, 580 350"/>
+		<path d="M400 450 C 330 410, 260 430, 220 500"/>
+		<path d="M400 450 C 470 410, 540 430, 580 500"/>
+		<path d="M400 600 C 330 560, 260 580, 220 650"/>
+		<path d="M400 600 C 470 560, 540 580, 580 650"/>
+	</g>
+	<circle cx="400" cy="150" r="14" fill="#c6a15b"/>
+</svg>

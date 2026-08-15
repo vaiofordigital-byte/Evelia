@@ -12,18 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Remove the WordPress version number from the frontend `<head>` and
- * from static asset query strings the theme controls, so it isn't a
- * free hint to automated vulnerability scanners.
- *
- * @return string
- */
-function evelia_hide_generator_version() {
-	return '';
-}
-add_filter( 'the_generator', 'evelia_hide_generator_version' );
-
-/**
  * Disable the theme/plugin file editor in wp-admin. This is a
  * defence-in-depth measure: if an attacker ever gets an admin session,
  * they can't use the built-in editor to drop a web shell into a theme
@@ -118,25 +106,7 @@ function evelia_sanitize_int_range( $value, $min, $max, $default ) {
  * @return string
  */
 function evelia_sanitize_url_field( $url ) {
-	return sanitize_url( $url, array( 'http', 'https', 'mailto', 'tel' ) );
-}
-
-/**
- * Restrict file uploads accepted through custom theme meta boxes to
- * image types only, defence-in-depth against disguised executable
- * uploads via any custom upload field the theme adds.
- *
- * @param array $mimes Allowed mime types.
- * @return array
- */
-function evelia_restrict_meta_upload_mimes( $mimes ) {
-	return array(
-		'jpg|jpeg|jpe' => 'image/jpeg',
-		'png'          => 'image/png',
-		'webp'         => 'image/webp',
-		'gif'          => 'image/gif',
-		'svg'          => 'image/svg+xml',
-	);
+	return esc_url_raw( $url, array( 'http', 'https', 'mailto', 'tel' ) );
 }
 
 /**

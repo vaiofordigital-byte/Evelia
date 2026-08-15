@@ -2,10 +2,15 @@
 /**
  * Minimal, dependency-free newsletter signup capture.
  *
- * Stores subscribers as a lightweight custom post type so the store
- * owner has an exportable list in wp-admin from day one, with an
- * `evelia_newsletter_signup` action any developer can hook to forward
- * new subscribers to Mailchimp/Klaviyo/etc.
+ * Subscribers are stored as a simple list inside one `wp_option`
+ * (`evelia_newsletter_subscribers`) rather than a custom post type or
+ * custom database table - registering post types/tables is considered
+ * plugin-territory functionality for a theme, while storing a small
+ * option is exactly the kind of thing a theme is expected to do. An
+ * `evelia_newsletter_signup` action fires for every new subscriber so
+ * a developer can forward them to Mailchimp/Klaviyo/etc., and a
+ * simple admin screen under Evelia lets the store owner view/export
+ * the list without needing a database client.
  *
  * @package Evelia
  */
@@ -14,30 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Register the `evelia_subscriber` post type (admin-visible list, not
- * publicly queryable/routable).
- */
-function evelia_register_subscriber_post_type() {
-	register_post_type(
-		'evelia_subscriber',
-		array(
-			'label'           => __( 'Newsletter Subscribers', 'evelia' ),
-			'public'          => false,
-			'show_ui'         => true,
-			'show_in_menu'    => 'evelia-theme-options',
-			'capability_type' => 'page',
-			'supports'        => array( 'title' ),
-			'menu_icon'       => 'dashicons-email',
-			'labels'          => array(
-				'name'          => __( 'Newsletter Subscribers', 'evelia' ),
-				'singular_name' => __( 'Subscriber', 'evelia' ),
-				'all_items'     => __( 'Newsletter Subscribers', 'evelia' ),
-			),
-		)
-	);
-}
-add_action( 'init', 'evelia_register_subscriber_post_type' );
+const EVELIA_NEWSLETTER_OPTION = 'evelia_newsletter_subscribers';
 
 /**
  * Handle the AJAX newsletter signup submission.
@@ -51,39 +33,109 @@ function evelia_ajax_newsletter_signup() {
 		wp_send_json_error( array( 'message' => __( 'Please enter a valid email address.', 'evelia' ) ) );
 	}
 
-	$existing_query = new WP_Query(
-		array(
-			'post_type'              => 'evelia_subscriber',
-			'title'                  => $email,
-			'posts_per_page'         => 1,
-			'fields'                 => 'ids',
-			'no_found_rows'          => true,
-			'update_post_meta_cache' => false,
-			'update_post_term_cache' => false,
-		)
-	);
+	$subscribers = evelia_get_newsletter_subscribers();
 
-	if ( ! $existing_query->have_posts() ) {
-		$post_id = wp_insert_post(
-			array(
-				'post_type'   => 'evelia_subscriber',
-				'post_title'  => $email,
-				'post_status' => 'publish',
-			)
-		);
+	if ( ! in_array( $email, $subscribers, true ) ) {
+		$subscribers[] = $email;
+		update_option( EVELIA_NEWSLETTER_OPTION, $subscribers, false );
 
-		if ( $post_id && ! is_wp_error( $post_id ) ) {
-			/**
-			 * Fires when a new newsletter subscriber signs up.
-			 *
-			 * @param string $email   Subscriber email address.
-			 * @param int    $post_id Subscriber record post ID.
-			 */
-			do_action( 'evelia_newsletter_signup', $email, $post_id );
-		}
+		/**
+		 * Fires when a new newsletter subscriber signs up.
+		 *
+		 * @param string $email Subscriber email address.
+		 */
+		do_action( 'evelia_newsletter_signup', $email );
 	}
 
 	wp_send_json_success( array( 'message' => __( 'Thank you for subscribing!', 'evelia' ) ) );
 }
 add_action( 'wp_ajax_evelia_newsletter_signup', 'evelia_ajax_newsletter_signup' );
 add_action( 'wp_ajax_nopriv_evelia_newsletter_signup', 'evelia_ajax_newsletter_signup' );
+
+/**
+ * @return string[] Stored subscriber email addresses.
+ */
+function evelia_get_newsletter_subscribers() {
+	$subscribers = get_option( EVELIA_NEWSLETTER_OPTION, array() );
+
+	return is_array( $subscribers ) ? $subscribers : array();
+}
+
+/**
+ * Register the "Newsletter Subscribers" admin screen under the Evelia
+ * menu (read-only list + CSV export), and handle the export request.
+ */
+function evelia_register_newsletter_admin_page() {
+	add_submenu_page(
+		'evelia-theme-options',
+		__( 'Newsletter Subscribers', 'evelia' ),
+		__( 'Newsletter Subscribers', 'evelia' ),
+		'manage_options',
+		'evelia-newsletter-subscribers',
+		'evelia_render_newsletter_admin_page'
+	);
+}
+add_action( 'admin_menu', 'evelia_register_newsletter_admin_page', 20 );
+
+/**
+ * Render the subscriber list + CSV export button.
+ */
+function evelia_render_newsletter_admin_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	if ( isset( $_GET['evelia_export_csv'] ) && evelia_verify_admin_nonce( wp_unslash( $_GET['_wpnonce'] ?? '' ), 'evelia_export_newsletter' ) ) {
+		evelia_export_newsletter_csv();
+	}
+
+	$subscribers = evelia_get_newsletter_subscribers();
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'Newsletter Subscribers', 'evelia' ); ?></h1>
+		<p>
+			<?php
+			printf(
+				/* translators: %d: subscriber count. */
+				esc_html( _n( '%d subscriber collected through the homepage/footer signup form.', '%d subscribers collected through the homepage/footer signup form.', count( $subscribers ), 'evelia' ) ),
+				count( $subscribers )
+			);
+			?>
+		</p>
+		<?php if ( ! empty( $subscribers ) ) : ?>
+			<p>
+				<a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'evelia_export_csv', '1' ), 'evelia_export_newsletter' ) ); ?>">
+					<?php esc_html_e( 'Export as CSV', 'evelia' ); ?>
+				</a>
+			</p>
+			<table class="widefat striped">
+				<thead>
+					<tr><th><?php esc_html_e( 'Email address', 'evelia' ); ?></th></tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $subscribers as $subscriber ) : ?>
+						<tr><td><?php echo esc_html( $subscriber ); ?></td></tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+
+/**
+ * Stream the subscriber list as a downloadable CSV file.
+ */
+function evelia_export_newsletter_csv() {
+	$subscribers = evelia_get_newsletter_subscribers();
+
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="newsletter-subscribers.csv"' );
+
+	echo "email\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- static header row, not user input.
+	foreach ( $subscribers as $subscriber ) {
+		echo esc_html( $subscriber ) . "\n";
+	}
+	exit;
+}

@@ -43,6 +43,18 @@ function evelia_setup() {
 	);
 
 	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1920,
+			'height'      => 640,
+			'flex-height' => true,
+			'flex-width'  => true,
+			'video'       => false,
+			'header-text' => false,
+		)
+	);
+
+	add_theme_support(
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption' )
 	);
