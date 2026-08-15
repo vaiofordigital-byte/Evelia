@@ -1,0 +1,38 @@
+/**
+ * Block editor canvas styling so authored content roughly matches the
+ * front end (typography, colors, button/link treatment).
+ */
+@import url("variables.css");
+
+.editor-styles-wrapper {
+	font-family: var(--evelia-font-body);
+	color: var(--evelia-color-text);
+	background: var(--evelia-color-background);
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	font-family: var(--evelia-font-heading);
+	color: var(--evelia-color-text);
+}
+
+.editor-styles-wrapper a {
+	color: var(--evelia-color-primary);
+}
+
+.editor-styles-wrapper .wp-block-button__link {
+	background: var(--evelia-color-primary);
+	border-radius: var(--evelia-btn-radius);
+	font-family: var(--evelia-font-body);
+	font-weight: 600;
+}
+
+.editor-styles-wrapper .wp-block-quote {
+	border-inline-start: 3px solid var(--evelia-color-accent);
+	padding-inline-start: 1.2em;
+	font-style: italic;
+}

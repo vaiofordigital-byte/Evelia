@@ -50,6 +50,52 @@
 		}
 	}
 
+	/** Header search flyout. */
+	function initSearchFlyout() {
+		var toggle = document.querySelector( '.evelia-search-toggle' );
+		var flyout = document.querySelector( '[data-evelia-search-flyout]' );
+
+		if ( ! toggle || ! flyout ) {
+			return;
+		}
+
+		var closeBtn = flyout.querySelector( '.evelia-search-flyout__close' );
+
+		function open() {
+			flyout.classList.add( 'is-open' );
+			flyout.setAttribute( 'aria-hidden', 'false' );
+			toggle.setAttribute( 'aria-expanded', 'true' );
+			var field = flyout.querySelector( '.search-field' );
+			if ( field ) {
+				field.focus();
+			}
+		}
+
+		function close() {
+			flyout.classList.remove( 'is-open' );
+			flyout.setAttribute( 'aria-hidden', 'true' );
+			toggle.setAttribute( 'aria-expanded', 'false' );
+		}
+
+		toggle.addEventListener( 'click', function () {
+			if ( flyout.classList.contains( 'is-open' ) ) {
+				close();
+			} else {
+				open();
+			}
+		} );
+
+		if ( closeBtn ) {
+			closeBtn.addEventListener( 'click', close );
+		}
+
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' ) {
+				close();
+			}
+		} );
+	}
+
 	/** Mobile off-canvas menu. */
 	function initMobileMenu() {
 		var toggle = document.querySelector( '.evelia-mobile-toggle' );
@@ -216,6 +262,7 @@
 	document.addEventListener( 'DOMContentLoaded', function () {
 		initHeaderScrollState();
 		initAnnouncementBar();
+		initSearchFlyout();
 		initMobileMenu();
 		initScrollReveal();
 		initBeforeAfter();

@@ -307,3 +307,55 @@ html[dir="rtl"] .evelia-mobile-menu {
 	opacity: 1;
 	visibility: visible;
 }
+
+/* Search flyout */
+.evelia-search-flyout {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	background: var(--evelia-color-surface);
+	box-shadow: var(--evelia-shadow-lg);
+	z-index: 45;
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height var(--evelia-transition-base);
+}
+
+.evelia-search-flyout.is-open {
+	max-height: 140px;
+}
+
+.evelia-search-flyout .evelia-container {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 24px;
+}
+
+.evelia-search-form {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	gap: 8px;
+	border: 1px solid var(--evelia-color-border);
+	border-radius: var(--evelia-radius-pill);
+	padding: 6px 6px 6px 20px;
+}
+
+html[dir="rtl"] .evelia-search-form {
+	padding: 6px 20px 6px 6px;
+}
+
+.evelia-search-form .search-field {
+	flex: 1;
+	border: none;
+	padding: 8px 0;
+}
+
+.evelia-search-form .search-field:focus {
+	outline: none;
+}
+
+.evelia-search-form .search-submit {
+	flex-shrink: 0;
+}

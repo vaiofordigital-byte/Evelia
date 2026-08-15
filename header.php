@@ -42,6 +42,7 @@ if ( evelia_get_option( 'header.transparent_on_front_page', false ) && is_front_
 
 <header id="masthead" class="<?php echo esc_attr( implode( ' ', $evelia_header_classes ) ); ?>" data-evelia-header>
 	<?php get_template_part( 'template-parts/header/main-header' ); ?>
+	<?php get_template_part( 'template-parts/header/search-flyout' ); ?>
 </header>
 
 <?php get_template_part( 'template-parts/header/mobile-menu' ); ?>
