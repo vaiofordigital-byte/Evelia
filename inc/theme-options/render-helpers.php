@@ -175,6 +175,33 @@ function evelia_options_render_field_raw( $id, $name, $show_if_scope, $field, $v
 			echo '</div>';
 			break;
 
+		case 'gallery':
+			$ids = array_filter( array_map( 'absint', explode( ',', (string) $value ) ) );
+			echo '<div class="evelia-gallery-field">';
+			echo '<div class="evelia-gallery-field__items">';
+			foreach ( $ids as $attachment_id ) {
+				$thumb = wp_get_attachment_image_url( $attachment_id, 'thumbnail' );
+				if ( ! $thumb ) {
+					continue;
+				}
+				printf(
+					'<span class="evelia-gallery-field__item" data-id="%1$d"><img src="%2$s" alt=""><button type="button" class="evelia-gallery-field__remove-item" aria-label="%3$s">&times;</button></span>',
+					absint( $attachment_id ),
+					esc_url( $thumb ),
+					esc_attr__( 'Remove image', 'evelia' )
+				);
+			}
+			echo '</div>';
+			printf(
+				'<input type="hidden" class="evelia-gallery-field__input" id="%1$s" name="%2$s" value="%3$s">',
+				esc_attr( $id ),
+				esc_attr( $name ),
+				esc_attr( $value )
+			);
+			echo '<button type="button" class="button evelia-gallery-field__select">' . esc_html__( 'Add images', 'evelia' ) . '</button>';
+			echo '</div>';
+			break;
+
 		default: // text
 			printf(
 				'<input type="text" id="%1$s" name="%2$s" value="%3$s">',
@@ -254,6 +281,10 @@ function evelia_options_sanitize_value( $field, $raw ) {
 
 		case 'image':
 			return absint( $raw );
+
+		case 'gallery':
+			$ids = array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) );
+			return implode( ',', $ids );
 
 		default:
 			return sanitize_text_field( $raw );

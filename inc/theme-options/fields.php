@@ -307,6 +307,7 @@ function evelia_homepage_block_fields() {
 		array( 'key' => 'subheading', 'type' => 'textarea', 'label' => __( 'Subheading / description', 'evelia' ), 'default' => '' ),
 		array( 'key' => 'image_id', 'type' => 'image', 'label' => __( 'Image', 'evelia' ), 'default' => '' ),
 		array( 'key' => 'image_id_2', 'type' => 'image', 'label' => __( 'Second image (used by Before/After + hover sections)', 'evelia' ), 'default' => '' ),
+		array( 'key' => 'gallery_ids', 'type' => 'gallery', 'label' => __( 'Image gallery (used by the Instagram Strip section)', 'evelia' ), 'default' => '' ),
 		array( 'key' => 'button_text', 'type' => 'text', 'label' => __( 'Primary button text', 'evelia' ), 'default' => '' ),
 		array( 'key' => 'button_link', 'type' => 'url', 'label' => __( 'Primary button link', 'evelia' ), 'default' => '' ),
 		array( 'key' => 'button2_text', 'type' => 'text', 'label' => __( 'Secondary button text', 'evelia' ), 'default' => '' ),

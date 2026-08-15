@@ -51,6 +51,7 @@ $evelia_includes = array(
 	'inc/template-tags.php',
 	'inc/setup.php',
 	'inc/enqueue.php',
+	'inc/newsletter.php',
 	'inc/performance.php',
 	'inc/security.php',
 	'inc/seo.php',

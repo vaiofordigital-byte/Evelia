@@ -116,6 +116,64 @@ function evelia_get_homepage_sections() {
 }
 
 /**
+ * Print the opening <section> tag for a homepage section, wired up to
+ * that section's spacing/animation/background/device-visibility
+ * settings from Theme Options. Every homepage section partial should
+ * call this immediately after checking `evelia_is_section_enabled()`.
+ *
+ * @param string $section_id    Section id (matches evelia_default_homepage_sections()).
+ * @param array  $extra_classes Additional CSS classes.
+ */
+function evelia_homepage_section_open( $section_id, $extra_classes = array() ) {
+	$block = evelia_get_option( 'homepage.blocks.' . $section_id, array() );
+
+	$classes = array( 'evelia-section', 'evelia-homepage-section', 'evelia-section--' . sanitize_html_class( $section_id ) );
+	$classes = array_merge( $classes, (array) $extra_classes );
+
+	if ( ! empty( $block['hide_on_mobile'] ) ) {
+		$classes[] = 'evelia-hide-mobile';
+	}
+
+	if ( ! empty( $block['hide_on_desktop'] ) ) {
+		$classes[] = 'evelia-hide-desktop';
+	}
+
+	$animate = ! isset( $block['animate'] ) || $block['animate'];
+	$animate = $animate && evelia_get_option( 'design.effects.animations_enabled', true );
+
+	$style_vars = array();
+	foreach ( array(
+		'spacing_top'           => '--evelia-section-spacing-top',
+		'spacing_bottom'        => '--evelia-section-spacing-bottom',
+		'spacing_top_mobile'    => '--evelia-section-spacing-top-mobile',
+		'spacing_bottom_mobile' => '--evelia-section-spacing-bottom-mobile',
+	) as $key => $css_var ) {
+		if ( isset( $block[ $key ] ) && '' !== $block[ $key ] ) {
+			$style_vars[] = $css_var . ':' . absint( $block[ $key ] ) . 'px';
+		}
+	}
+
+	if ( ! empty( $block['background_color'] ) ) {
+		$style_vars[] = 'background-color:' . sanitize_hex_color( $block['background_color'] );
+	}
+
+	printf(
+		'<section id="section-%1$s" class="%2$s"%3$s%4$s>',
+		esc_attr( $section_id ),
+		esc_attr( implode( ' ', $classes ) ),
+		$style_vars ? ' style="' . esc_attr( implode( ';', $style_vars ) ) . '"' : '',
+		$animate ? ' data-evelia-animate' : ''
+	);
+}
+
+/**
+ * Print the closing </section> tag for a homepage section.
+ */
+function evelia_homepage_section_close() {
+	echo '</section>';
+}
+
+/**
  * Output an inline SVG icon from the theme's icon set.
  *
  * @param string $name  Icon name (file name without extension in assets/images/icons).
